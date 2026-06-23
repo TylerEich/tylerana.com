@@ -21,8 +21,145 @@
 /* Custom component styles that are difficult to express with utilities */
 @layer components {
   .hero-image {
-    filter: grayscale(100%) contrast(1.1) brightness(0.85) sepia(0.3) hue-rotate(230deg)
-      saturate(0.8);
+    /* Warm, in-color memory: just a touch of polish, no heavy tint. */
+    filter: contrast(1.03) saturate(1.02);
+  }
+
+  /* ===== Gallery ===== */
+  .gallery-item {
+    cursor: zoom-in;
+    background-color: var(--color-lilac-tint);
+    line-height: 0;
+  }
+
+  .gallery-item img {
+    transition:
+      transform 0.4s ease,
+      filter 0.4s ease;
+  }
+
+  .gallery-item:hover img,
+  .gallery-item:focus-visible img {
+    transform: scale(1.04);
+    filter: brightness(1.03);
+  }
+
+  .gallery-item:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+
+  /* Placeholder tiles (missing photos) shouldn't invite a zoom/scale. */
+  .gallery-item.is-placeholder {
+    cursor: default;
+  }
+
+  .gallery-item.is-placeholder img {
+    transform: none;
+    filter: none;
+  }
+
+  /* ===== Lightbox ===== */
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 1rem;
+    background-color: rgba(45, 45, 61, 0.92);
+    opacity: 0;
+    animation: lightbox-fade 0.25s ease forwards;
+  }
+
+  .lightbox[hidden] {
+    display: none;
+  }
+
+  @keyframes lightbox-fade {
+    to {
+      opacity: 1;
+    }
+  }
+
+  .lightbox-figure {
+    margin: 0;
+    display: flex;
+    max-height: 92vh;
+    max-width: 92vw;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .lightbox-figure img {
+    max-height: 85vh;
+    max-width: 100%;
+    border-radius: 0.5rem;
+    object-fit: contain;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.45);
+  }
+
+  .lightbox-caption {
+    color: var(--color-neutral-100);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-style: italic;
+    text-align: center;
+  }
+
+  .lightbox-caption[hidden] {
+    display: none;
+  }
+
+  .lightbox-close,
+  .lightbox-nav {
+    display: grid;
+    place-items: center;
+    color: #fff;
+    background-color: rgba(255, 255, 255, 0.12);
+    border-radius: 9999px;
+    transition:
+      background-color 0.2s ease,
+      transform 0.2s ease;
+  }
+
+  .lightbox-close:hover,
+  .lightbox-nav:hover {
+    background-color: rgba(255, 255, 255, 0.28);
+  }
+
+  .lightbox-nav {
+    height: 3rem;
+    width: 3rem;
+    flex: none;
+    font-size: 1.25rem;
+  }
+
+  .lightbox-close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    height: 2.75rem;
+    width: 2.75rem;
+    font-size: 1.5rem;
+  }
+
+  /* On small screens, float the nav arrows over the image edges. */
+  @media (max-width: 640px) {
+    .lightbox-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+    .lightbox-prev {
+      left: 0.5rem;
+    }
+    .lightbox-next {
+      right: 0.5rem;
+    }
   }
 
   /* Language toggle system */
